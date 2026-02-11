@@ -1,0 +1,9 @@
+{
+  "name": "vibe-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Simple personal website",
+  "scripts": {
+    "preview": "python3 -m http.server 8000"
+  }
+}
