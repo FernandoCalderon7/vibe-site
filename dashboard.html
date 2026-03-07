@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gold Miners Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="dashboard.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <!-- Top Navigation -->
+    <nav class="topnav">
+      <div class="topnav-inner">
+        <a href="index.html" class="nav-logo">
+          <span class="nav-logo-icon">⟵</span> Personal Site
+        </a>
+        <div class="nav-title">
+          <span class="gold-dot"></span>
+          Gold Miners Portfolio Dashboard
+        </div>
+        <div class="nav-meta">
+          <span id="market-status" class="market-badge market-open">● LIVE SIM</span>
+          <span id="last-updated" class="last-updated">--:--:--</span>
+        </div>
+      </div>
+    </nav>
+
+    <div class="dash-root">
+
+      <!-- ── SUMMARY BAR ── -->
+      <section class="summary-bar" aria-label="Portfolio Summary">
+        <div class="summary-card">
+          <p class="summary-label">Portfolio Value</p>
+          <p class="summary-value" id="total-value">$--</p>
+          <p class="summary-sub" id="total-pnl">-- --</p>
+        </div>
+        <div class="summary-card">
+          <p class="summary-label">Day P&amp;L</p>
+          <p class="summary-value" id="day-pnl">$--</p>
+          <p class="summary-sub" id="day-pnl-pct">-- --</p>
+        </div>
+        <div class="summary-card highlight-gold">
+          <p class="summary-label">Gold Spot (XAU/USD)</p>
+          <p class="summary-value" id="gold-price">$--</p>
+          <p class="summary-sub" id="gold-change">-- --</p>
+        </div>
+        <div class="summary-card">
+          <p class="summary-label">GDX ETF</p>
+          <p class="summary-value" id="gdx-price">$--</p>
+          <p class="summary-sub" id="gdx-change">-- --</p>
+        </div>
+        <div class="summary-card">
+          <p class="summary-label">Positions</p>
+          <p class="summary-value">10</p>
+          <p class="summary-sub">Gold Miners</p>
+        </div>
+      </section>
+
+      <!-- ── MAIN GRID ── -->
+      <div class="dash-grid">
+
+        <!-- LEFT COL: stock cards -->
+        <div class="stocks-col">
+          <div class="section-header">
+            <h2>Holdings</h2>
+            <span class="section-tag">Gold Miners Basket</span>
+          </div>
+          <div id="stock-cards" class="stock-cards-grid">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+        <!-- RIGHT COL: charts + allocation -->
+        <div class="charts-col">
+
+          <!-- Portfolio value chart -->
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <h3>Portfolio Value – Today</h3>
+              <div class="chart-legend">
+                <span class="legend-dot" style="background:#f59e0b"></span>
+                <span>Portfolio</span>
+                <span class="legend-dot" style="background:#6b7280; margin-left:12px"></span>
+                <span>Baseline</span>
+              </div>
+            </div>
+            <canvas id="portfolioChart" height="180"></canvas>
+          </div>
+
+          <!-- Gainers / Losers bar chart -->
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <h3>Daily Performance (%)</h3>
+            </div>
+            <canvas id="perfChart" height="200"></canvas>
+          </div>
+
+          <!-- Allocation donut -->
+          <div class="chart-card allocation-card">
+            <div class="chart-card-header">
+              <h3>Portfolio Allocation</h3>
+            </div>
+            <div class="allocation-inner">
+              <canvas id="allocChart" height="220"></canvas>
+              <div id="alloc-legend" class="alloc-legend"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ── DETAIL TABLE ── -->
+      <section class="table-section" aria-label="Detailed Holdings">
+        <div class="section-header">
+          <h2>Detailed Holdings</h2>
+          <span class="section-tag">Live Simulation</span>
+        </div>
+        <div class="table-wrapper">
+          <table id="holdings-table">
+            <thead>
+              <tr>
+                <th>Symbol</th>
+                <th>Company</th>
+                <th>Price</th>
+                <th>Change</th>
+                <th>% Change</th>
+                <th>Shares</th>
+                <th>Mkt Value</th>
+                <th>Day P&amp;L</th>
+                <th>Total Return</th>
+                <th>52W Range</th>
+              </tr>
+            </thead>
+            <tbody id="holdings-tbody">
+              <!-- Injected by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div><!-- /dash-root -->
+
+    <script src="dashboard.js"></script>
+  </body>
+</html>
